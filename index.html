@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Bros Fitness — More Than a Gym</title>
+<meta name="description" content="Gym Bros Fitness — модерен фитнес во центарот на градот. Персонални тренинзи, gym и фитнес.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --panel:#141416; --line:#26262a; --text:#f2f2f2; --muted:#a2a2a8;
+    --red:#e31b23; --red-dark:#a8121a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-size:1.35rem;font-weight:700}
+  .brand span{color:var(--red)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:12px 24px;border-radius:6px;transition:background .2s}
+  .btn:hover{background:var(--red-dark)}
+  .btn.ghost{background:transparent;border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--text)}
+  .btn.sm{padding:8px 16px;font-size:.88rem}
+
+  /* hero */
+  .hero{position:relative;padding:120px 0 100px;overflow:hidden;
+    background:linear-gradient(90deg,rgba(11,11,12,.97) 0%,rgba(11,11,12,.85) 45%,rgba(11,11,12,.35) 100%),
+               radial-gradient(ellipse at 75% 20%,rgba(227,27,35,.35),transparent 55%),
+               url("images/bench-press.jpg") center 30%/cover no-repeat}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg))}
+  .hero .wrap{position:relative;z-index:1}
+
+  /* gallery */
+  .gallery{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}
+  .gallery figure{position:relative;overflow:hidden;border-radius:10px;background:var(--panel)}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:.85rem;font-weight:500;
+    background:linear-gradient(transparent,rgba(0,0,0,.8))}
+  .gallery .big{grid-column:span 2;grid-row:span 2}
+  .gallery .wide{grid-column:span 2}
+  @media (max-width:760px){
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+    .gallery .big{grid-column:span 2;grid-row:span 2}
+  }
+  .event-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .event-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+  .eyebrow{color:var(--red);font-weight:600;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase}
+  .hero h1{font-size:clamp(3rem,9vw,6.5rem);margin:14px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero p{max-width:520px;color:var(--muted);font-size:1.1rem;margin-bottom:32px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+  .stats b{display:block;font-family:Oswald,sans-serif;font-size:2.2rem}
+  .stats small{color:var(--muted);font-size:.85rem}
+
+  section{padding:90px 0}
+  .head{margin-bottom:44px}
+  .head h2{font-size:clamp(2rem,5vw,3rem);margin-top:8px}
+
+  /* services */
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .grid.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:980px){.grid.four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.grid.four{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--red);transform:translateY(-3px)}
+  .card .num{font-family:Oswald,sans-serif;color:var(--red);font-size:.9rem}
+  .card h3{font-size:1.4rem;margin:10px 0}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* pricing */
+  .pricing{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:32px;display:flex;flex-direction:column}
+  .price.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .price .tag{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .price.hot .tag{color:var(--red)}
+  .price h3{font-size:1.5rem;margin:8px 0 18px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .row:last-of-type{border-bottom:0}
+  .row b{font-family:Oswald,sans-serif;font-size:1.6rem}
+  .row s{color:var(--muted);font-size:.9rem;margin-right:8px}
+  .note{color:var(--muted);font-size:.85rem;margin-top:20px}
+
+  /* event */
+  .event{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .event-art img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
+  .event ul{list-style:none;margin:20px 0}
+  .event li{padding:8px 0 8px 28px;position:relative;color:var(--muted)}
+  .event li::before{content:"";position:absolute;left:0;top:17px;width:14px;height:3px;background:var(--red)}
+  .sponsors{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .sponsors span{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+
+  /* quote */
+  .quote{text-align:center;padding:100px 0;background:var(--red)}
+  .quote h2{font-size:clamp(2.4rem,7vw,5rem)}
+  .quote p{max-width:560px;margin:16px auto 0;opacity:.9}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .contact .card h3{font-size:1.1rem}
+  .hours{display:flex;justify-content:space-between;color:var(--muted);padding:4px 0}
+  .hours b{color:var(--text);font-weight:500}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    .event{grid-template-columns:1fr}
+    .stats{gap:28px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand">Gym Bro's <span>Fitness</span></a>
+    <ul>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#gallery">Салата</a></li>
+      <li><a href="#pricing">Цени</a></li>
+      <li><a href="#community">Натпревар</a></li>
+      <li><a href="#contact">Контакт</a></li>
+    </ul>
+    <a class="btn sm" href="https://www.instagram.com/gymbrosfitness.mk/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Personal Trainings · Gym · Fitness</div>
+    <h1>More than<br>a <em>gym.</em></h1>
+    <p>Модерен фитнес во центарот на Крива Паланка. Тренирај со нас, трансформирај го телото и биди најдобрата верзија од себе.</p>
+    <div class="ctas">
+      <a class="btn" href="#pricing">Види цени</a>
+      <a class="btn ghost" href="#contact">Работно време</a>
+    </div>
+    <div class="stats">
+      <div><b>1.2K+</b><small>следачи на Instagram</small></div>
+      <div><b>13h</b><small>отворено секој работен ден</small></div>
+      <div><b>6</b><small>дена во неделата</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Што нудиме</div>
+      <h2>Transform your body</h2>
+    </div>
+    <div class="grid four">
+      <div class="card"><div class="num">01</div><h3>Персонални тренинзи</h3><p>Индивидуален пристап, план прилагоден на твоите цели и тренер до тебе на секој тренинг.</p></div>
+      <div class="card"><div class="num">02</div><h3>Gym</h3><p>Модерна сала со слободни тегови, шипки и справи за сила и маса.</p></div>
+      <div class="card"><div class="num">03</div><h3>Fitness</h3><p>Тренинзи за кондиција, енергија и подобра форма — за мажи и жени.</p></div>
+      <div class="card"><div class="num">04</div><h3>Исхрана & цели</h3><p>Совети за оброци, здравје и поставување реални цели — затоа што резултатите не се само во салата.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Нашата сала</div>
+      <h2>It's not a place, it's a feeling</h2>
+    </div>
+    <div class="gallery">
+      <figure class="big"><img src="images/community-group.jpg" alt="Членовите на Gym Bros Fitness заедно во салата" loading="lazy"><figcaption>Gym Bros заедницата</figcaption></figure>
+      <figure><img src="images/gym-equipment.jpg" alt="Справи за тренинг во салата" loading="lazy"><figcaption>Модерна опрема</figcaption></figure>
+      <figure><img src="images/wrist-wraps.jpg" alt="Подготовка за тренинг со бандажи за зглоб" loading="lazy"><figcaption>Подготовка</figcaption></figure>
+      <figure class="wide"><img src="images/gym-floor-dj.jpg" alt="Главниот простор на салата со неонски знак и зелен ѕид" loading="lazy"><figcaption>Главната сала</figcaption></figure>
+      <figure class="wide"><img src="images/bench-press.jpg" alt="Тренинг на бенч прес" loading="lazy"><figcaption>Зона за слободни тегови</figcaption></figure>
+      <figure class="wide"><img src="images/merch-shirts.jpg" alt="Gym Bro's Fitness маици" loading="lazy"><figcaption>Gym Bro's маици</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Членарини</div>
+      <h2>Инвестирај во себе</h2>
+    </div>
+    <div class="grid">
+      <div class="price">
+        <div class="tag">Месечна</div>
+        <h3>1 месец</h3>
+        <div class="row"><span>Мажи</span><b>1.500 ден.</b></div>
+        <div class="row"><span>Жени</span><b>1.300 ден.</b></div>
+      </div>
+      <div class="price hot">
+        <div class="tag">Најдобра вредност</div>
+        <h3>3 месеци</h3>
+        <div class="row"><span>Мажи</span><span><s>4.500</s><b>3.600 ден.</b></span></div>
+        <div class="row"><span>Жени</span><span><s>3.900</s><b>3.000 ден.</b></span></div>
+      </div>
+    </div>
+    <p class="note">Цените се според последните објави на Instagram. За актуелни акции и понуди, следете нè или пратете порака.</p>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap event">
+    <div class="event-art">
+      <img src="images/competition-winners.jpg" alt="Победниците на натпреварот со медали и дипломи во Gym Bros Fitness" loading="lazy">
+      <div class="event-photos">
+        <img src="images/competition-trophy.jpg" alt="Пехар и натпреварувачи за време на натпреварот" loading="lazy">
+        <img src="images/team-medals.jpg" alt="Натпреварувачи со медали од турнирот во 2025" loading="lazy">
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Заедница</div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:8px">Натпреварот '26</h2>
+      <p style="color:var(--muted);margin-top:14px">Ден исполнет со спорт, енергија и адреналин. Натпреварувачите покажаа сила, дисциплина и вистински спортски дух.</p>
+      <ul>
+        <li>Одлична атмосфера со DJ</li>
+        <li>Професионален фотограф</li>
+        <li>Медали и награди за најдобрите</li>
+      </ul>
+      <div class="sponsors">
+        <span>@okrivapalanka</span><span>@newlevelshop24</span><span>@zlatendab</span><span>@prilepskagazoza</span><span>@nocco.macedonia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="wrap">
+    <h2>You vs. You.</h2>
+    <p>Не се натпреваруваш со другите. Се натпреваруваш со себе — да бидеш подобар од вчера.</p>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Дојди на тренинг</div>
+      <h2>Те очекуваме</h2>
+    </div>
+    <div class="contact">
+      <div class="card">
+        <h3>Работно време</h3>
+        <div class="hours"><span>Пон – Пет</span><b>09:00 – 22:00</b></div>
+        <div class="hours"><span>Сабота</span><b>09:00 – 21:00</b></div>
+        <div class="hours"><span>Недела</span><b>Затворено</b></div>
+      </div>
+      <div class="card">
+        <h3>Локација</h3>
+        <p style="color:var(--muted);margin-bottom:16px">Јоаким Осоговски 85<br>1330 Крива Паланка</p>
+        <a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Joakim+Osogovski+85+Kriva+Palanka+1330" target="_blank" rel="noopener">Отвори во Maps</a>
+      </div>
+      <div class="card">
+        <h3>Пиши ни</h3>
+        <p style="color:var(--muted);margin-bottom:16px">За членарини, персонални тренинзи и понуди.</p>
+        <a class="btn sm" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Порака на Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gym Bro's Fitness</span>
+    <span>Your fitness, your results.</span>
+  </div>
+</footer>
+
+</body>
+</html>
