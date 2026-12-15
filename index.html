@@ -2,235 +2,436 @@
 <html lang="mk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym Bros Fitness — More Than a Gym</title>
-<meta name="description" content="Gym Bros Fitness — модерен фитнес во центарот на градот. Персонални тренинзи, gym и фитнес.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gym Bro's Fitness · Теретана во Крива Паланка</title>
+<meta name="description" content="Gym Bro's Fitness е теретана и фитнес во центарот на Крива Паланка. Персонални тренинзи, слободни тегови и заедница која те турка напред. Членарина од 1.000 ден. месечно.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gym Bro's Fitness · More than a gym">
+<meta property="og:description" content="Теретана и персонални тренинзи во центарот на Крива Паланка.">
+<meta property="og:image" content="images/community-group.jpg">
+<meta property="og:locale" content="mk_MK">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/bench-press.jpg">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ExerciseGym",
+  "name":"Gym Bro's Fitness",
+  "image":"images/community-group.jpg",
+  "address":{"@type":"PostalAddress","streetAddress":"Јоаким Осоговски 85","postalCode":"1330","addressLocality":"Крива Паланка","addressCountry":"MK"},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"22:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"21:00"}
+  ],
+  "priceRange":"1.000 – 1.500 ден.",
+  "sameAs":["https://www.instagram.com/gymbrosfitness.mk/"]
+}
+</script>
 <style>
   :root{
-    --bg:#0b0b0c; --panel:#141416; --line:#26262a; --text:#f2f2f2; --muted:#a2a2a8;
-    --red:#e31b23; --red-dark:#a8121a;
+    --bg:#0a0a0b; --bg-2:#111113; --panel:#161619; --line:#2a2a2f; --line-2:#3a3a40;
+    --text:#f5f5f6; --muted:#a6a6ae; --dim:#76767e;
+    --red:#e31b23; --red-hi:#ff2f37; --red-dark:#b3141b; --green:#33d17a;
+    --radius:14px; --radius-sm:10px;
+    --display:Oswald,"Arial Narrow",Impact,sans-serif;
+    --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:72px; --s7:112px;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+  :focus-visible{outline:2px solid var(--red-hi);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  h1,h2,h3,.display{font-family:var(--display);text-transform:uppercase;line-height:1.02;letter-spacing:.01em;font-weight:700}
+  h2{font-size:clamp(2.2rem,5.2vw,3.6rem)}
+  h3{font-size:1.35rem;font-weight:600}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red-hi);font-weight:600;letter-spacing:.18em;font-size:.76rem;text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:560px}
+  section{padding:var(--s7) 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3);margin-bottom:var(--s5);flex-wrap:wrap}
+  .head h2{margin-top:12px}
+  .head .lead{max-width:420px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+    font-weight:600;font-size:.98rem;background:var(--red);color:#fff;transition:background .2s,transform .2s,border-color .2s;white-space:nowrap}
+  .btn:hover{background:var(--red-hi);transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line-2)}
+  .btn.ghost:hover{border-color:var(--text);background:rgba(255,255,255,.08)}
+  .btn.sm{min-height:42px;padding:0 18px;font-size:.9rem}
+  .btn.block{width:100%}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{font-size:1.35rem;font-weight:700}
+  .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(10,10,11,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:var(--s3)}
+  .brand{font-family:var(--display);font-weight:700;font-size:1.4rem;text-transform:uppercase;letter-spacing:.02em}
   .brand span{color:var(--red)}
-  nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--muted)}
-  nav ul a:hover{color:var(--text)}
-  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:12px 24px;border-radius:6px;transition:background .2s}
-  .btn:hover{background:var(--red-dark)}
-  .btn.ghost{background:transparent;border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--text)}
-  .btn.sm{padding:8px 16px;font-size:.88rem}
+  .nav ul{display:flex;gap:30px;list-style:none;font-size:.93rem;font-weight:500;color:var(--muted)}
+  .nav ul a{transition:color .2s}
+  .nav ul a:hover{color:var(--text)}
+  .menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn svg{width:22px;height:22px}
+  .drawer{display:none}
 
   /* hero */
-  .hero{position:relative;padding:120px 0 100px;overflow:hidden;
-    background:linear-gradient(90deg,rgba(11,11,12,.97) 0%,rgba(11,11,12,.85) 45%,rgba(11,11,12,.35) 100%),
-               radial-gradient(ellipse at 75% 20%,rgba(227,27,35,.35),transparent 55%),
-               url("images/bench-press.jpg") center 30%/cover no-repeat}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg))}
-  .hero .wrap{position:relative;z-index:1}
-
-  /* gallery */
-  .gallery{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}
-  .gallery figure{position:relative;overflow:hidden;border-radius:10px;background:var(--panel)}
-  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-  .gallery figure:hover img{transform:scale(1.05)}
-  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:.85rem;font-weight:500;
-    background:linear-gradient(transparent,rgba(0,0,0,.8))}
-  .gallery .big{grid-column:span 2;grid-row:span 2}
-  .gallery .wide{grid-column:span 2}
-  @media (max-width:760px){
-    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
-    .gallery .big{grid-column:span 2;grid-row:span 2}
-  }
-  .event-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .event-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
-  .eyebrow{color:var(--red);font-weight:600;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase}
-  .hero h1{font-size:clamp(3rem,9vw,6.5rem);margin:14px 0 18px}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 var(--s6);overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-1}
+  .hero > .wrap{width:100%}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 35%}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,10,11,.5) 0%,rgba(10,10,11,.1) 30%,rgba(10,10,11,.7) 75%,var(--bg) 100%),
+               linear-gradient(90deg,rgba(10,10,11,.85) 0%,rgba(10,10,11,.35) 55%,rgba(10,10,11,0) 100%)}
+  .status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:.85rem;font-weight:500;margin-bottom:var(--s3)}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+  .status.open i{background:var(--green);box-shadow:0 0 0 4px rgba(51,209,122,.2)}
+  .status.closed i{background:var(--red)}
+  .hero h1{font-size:clamp(3.4rem,11vw,8.4rem);letter-spacing:-.005em}
   .hero h1 em{font-style:normal;color:var(--red)}
-  .hero p{max-width:520px;color:var(--muted);font-size:1.1rem;margin-bottom:32px}
-  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
-  .stats b{display:block;font-family:Oswald,sans-serif;font-size:2.2rem}
-  .stats small{color:var(--muted);font-size:.85rem}
+  .hero .lead{margin:var(--s3) 0 var(--s4);font-size:clamp(1.02rem,1.6vw,1.2rem);color:#cfcfd4}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:grid;grid-template-columns:repeat(3,auto);gap:var(--s5);margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid rgba(255,255,255,.12);max-width:640px}
+  .facts b{display:block;font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1}
+  .facts small{color:var(--muted);font-size:.85rem}
 
-  section{padding:90px 0}
-  .head{margin-bottom:44px}
-  .head h2{font-size:clamp(2rem,5vw,3rem);margin-top:8px}
+  /* marquee */
+  .strip{background:var(--red);overflow:hidden;white-space:nowrap;padding:14px 0}
+  .strip div{display:inline-flex;gap:40px;animation:slide 32s linear infinite;font-family:var(--display);font-weight:600;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em}
+  .strip span::after{content:"✦";margin-left:40px;opacity:.6}
+  @keyframes slide{to{transform:translateX(-50%)}}
 
   /* services */
-  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .grid.four{grid-template-columns:repeat(4,1fr)}
-  @media (max-width:980px){.grid.four{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.grid.four{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;transition:border-color .2s,transform .2s}
-  .card:hover{border-color:var(--red);transform:translateY(-3px)}
-  .card .num{font-family:Oswald,sans-serif;color:var(--red);font-size:.9rem}
-  .card h3{font-size:1.4rem;margin:10px 0}
-  .card p{color:var(--muted);font-size:.95rem}
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .svc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4) var(--s3);transition:border-color .25s,transform .25s}
+  .svc:hover{border-color:var(--red);transform:translateY(-4px)}
+  .svc .ico{width:48px;height:48px;border-radius:12px;background:rgba(227,27,35,.12);color:var(--red-hi);display:grid;place-items:center;margin-bottom:var(--s3)}
+  .svc .ico svg{width:24px;height:24px}
+  .svc h3{margin-bottom:10px}
+  .svc p{color:var(--muted);font-size:.95rem}
+
+  /* gallery */
+  .gallery{display:grid;gap:12px;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(180px,22vw);max-height:none}
+  .gallery figure{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--panel)}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .gallery figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(10,10,11,.7);backdrop-filter:blur(6px)}
+  .g1{grid-column:span 7;grid-row:span 2}
+  .g2{grid-column:span 5}
+  .g3{grid-column:span 5}
+  .g4{grid-column:span 4}
+  .g5{grid-column:span 4}
+  .g6{grid-column:span 4}
+  @media (min-width:1180px){.gallery{grid-auto-rows:260px}}
 
   /* pricing */
-  .pricing{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .price{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:32px;display:flex;flex-direction:column}
-  .price.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-  .price .tag{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .price.hot .tag{color:var(--red)}
-  .price h3{font-size:1.5rem;margin:8px 0 18px}
-  .row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line)}
-  .row:last-of-type{border-bottom:0}
-  .row b{font-family:Oswald,sans-serif;font-size:1.6rem}
-  .row s{color:var(--muted);font-size:.9rem;margin-right:8px}
-  .note{color:var(--muted);font-size:.85rem;margin-top:20px}
+  .pricing{background:var(--bg-2);border-block:1px solid var(--line)}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px}
+  .plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);display:flex;flex-direction:column}
+  .plan.hot{border-color:var(--red);background:linear-gradient(180deg,rgba(227,27,35,.1),var(--panel) 45%)}
+  .badge{position:absolute;top:-13px;left:var(--s4);background:var(--red);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .plan h3{font-size:1.6rem}
+  .plan .sub{color:var(--muted);font-size:.92rem;margin:4px 0 var(--s3)}
+  .tiers{display:grid;gap:12px;margin-bottom:var(--s4)}
+  .tier{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:rgba(255,255,255,.02)}
+  .tier .who{font-weight:600}
+  .tier .per{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+  .tier .amt{text-align:right;font-family:var(--display);font-size:1.75rem;font-weight:600;line-height:1}
+  .tier .amt small{font-family:var(--body);font-size:.8rem;font-weight:500;color:var(--muted);margin-left:2px}
+  .tier s{display:block;font-family:var(--body);font-size:.8rem;color:var(--dim);font-weight:400;margin-bottom:4px}
+  .save{display:inline-block;margin-left:6px;white-space:nowrap;color:var(--green);font-size:.78rem;font-weight:600}
+  .plan .btn{margin-top:auto}
+  .pricing-foot{display:flex;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4);color:var(--muted);font-size:.9rem}
+  .pricing-foot span{display:inline-flex;align-items:center;gap:8px}
+  .pricing-foot svg{width:18px;height:18px;color:var(--green)}
 
-  /* event */
-  .event{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-  .event-art img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
-  .event ul{list-style:none;margin:20px 0}
-  .event li{padding:8px 0 8px 28px;position:relative;color:var(--muted)}
-  .event li::before{content:"";position:absolute;left:0;top:17px;width:14px;height:3px;background:var(--red)}
-  .sponsors{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .sponsors span{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{padding:var(--s4) 0 0;border-top:2px solid var(--line);counter-increment:s}
+  .step::before{content:"0" counter(s);display:block;font-family:var(--display);font-size:3rem;color:var(--red);line-height:1;margin-bottom:var(--s2)}
+  .step h3{margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.95rem;max-width:320px}
 
-  /* quote */
-  .quote{text-align:center;padding:100px 0;background:var(--red)}
-  .quote h2{font-size:clamp(2.4rem,7vw,5rem)}
-  .quote p{max-width:560px;margin:16px auto 0;opacity:.9}
+  /* community */
+  .community{display:grid;grid-template-columns:1.15fr 1fr;gap:var(--s6);align-items:center}
+  .stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stack img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+  .stack .main{grid-column:span 2;aspect-ratio:3/2}
+  .checks{list-style:none;margin:var(--s3) 0;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;color:#d4d4d9}
+  .checks svg{width:20px;height:20px;color:var(--red-hi);flex:none;margin-top:3px}
+  .thanks{font-size:.8rem;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;margin:var(--s4) 0 10px}
+  .sponsors{display:flex;flex-wrap:wrap;gap:8px}
+  .sponsors span{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)}
 
-  /* contact */
-  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .contact .card h3{font-size:1.1rem}
-  .hours{display:flex;justify-content:space-between;color:var(--muted);padding:4px 0}
-  .hours b{color:var(--text);font-weight:500}
+  /* manifesto */
+  .manifesto{position:relative;text-align:center;padding:var(--s7) 0;overflow:hidden;isolation:isolate}
+  .manifesto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(179,20,27,.88),rgba(120,10,15,.92)),url("images/wrist-wraps.jpg") center/cover}
+  .manifesto h2{font-size:clamp(3rem,10vw,7rem)}
+  .manifesto p{max-width:560px;margin:var(--s2) auto var(--s4);font-size:1.1rem;color:rgba(255,255,255,.88)}
+  .manifesto .btn{background:#fff;color:#111}
+  .manifesto .btn:hover{background:#f0f0f0}
 
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  /* faq */
+  .faq{max-width:820px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:22px 0;font-weight:600;font-size:1.06rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.6rem;font-weight:400;color:var(--red-hi);transition:transform .25s;line-height:1}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);padding:0 0 22px;max-width:680px}
 
-  @media (max-width:760px){
-    nav ul{display:none}
-    .event{grid-template-columns:1fr}
-    .stats{gap:28px}
-    section{padding:64px 0}
+  /* visit */
+  .visit{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+  .card h3{margin-bottom:var(--s2)}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+  .hours li:last-child{border-bottom:0}
+  .hours li b{color:var(--text);font-weight:600}
+  .hours li.today{color:var(--text)}
+  .hours li.today span::after{content:"Денес";margin-left:10px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-hi)}
+  .map{display:block;position:relative;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:var(--s3);aspect-ratio:16/9;background:var(--bg-2)}
+  .map img{width:100%;height:100%;object-fit:cover;opacity:.55}
+  .map .pin{position:absolute;inset:0;display:grid;width:100%;place-items:center;text-align:center;padding:20px}
+  .map .pin b{display:block;font-family:var(--display);font-size:1.5rem;text-transform:uppercase}
+  .map .pin span{color:#d4d4d9;font-size:.95rem}
+  .side{display:grid;gap:20px}
+  .side .card p{color:var(--muted);margin-bottom:var(--s3)}
+
+  footer{border-top:1px solid var(--line);padding:var(--s5) 0 calc(var(--s5) + env(safe-area-inset-bottom));color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s2)}
+  footer a:hover{color:var(--text)}
+
+  /* mobile action bar */
+  .actionbar{display:none}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1000px){
+    .services{grid-template-columns:1fr 1fr}
+    .community{grid-template-columns:1fr;gap:var(--s5)}
+    .visit{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    section{padding:var(--s6) 0}
+    .nav ul,.nav .btn{display:none}
+    .menu-btn{display:inline-flex}
+    .drawer{display:block;position:fixed;inset:72px 0 auto;z-index:49;background:rgba(10,10,11,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+      transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
+    .drawer.open{transform:none;opacity:1;visibility:visible}
+    .drawer a{display:block;padding:18px clamp(20px,4vw,40px);border-top:1px solid var(--line);font-family:var(--display);font-size:1.4rem;text-transform:uppercase}
+    .nav.menu-open{background:rgba(10,10,11,.97);border-color:var(--line)}
+    .hero{min-height:92svh;padding-bottom:var(--s5)}
+    .facts{gap:var(--s3);grid-template-columns:repeat(3,1fr)}
+    .plans{grid-template-columns:1fr;gap:28px}
+    .steps{grid-template-columns:1fr;gap:var(--s3)}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+    .g1{grid-column:span 2;grid-row:span 2}
+    .g2,.g3,.g4,.g5{grid-column:span 1}
+    .g6{grid-column:span 2}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,11,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+      transform:translateY(110%);transition:transform .3s}
+    .actionbar.show{transform:none}
+    .actionbar .btn{min-height:48px;padding:0 12px;font-size:.92rem}
+    footer{padding-bottom:110px}
+  }
+  @media (max-width:560px){
+    .services{grid-template-columns:1fr}
+    .ctas .btn{flex:1 1 100%}
+    .facts small{font-size:.75rem;line-height:1.35;display:block;margin-top:4px}
+    .facts b{font-size:1.35rem;white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a href="#" class="brand">Gym Bro's <span>Fitness</span></a>
-    <ul>
-      <li><a href="#services">Услуги</a></li>
-      <li><a href="#gallery">Теретана</a></li>
-      <li><a href="#pricing">Цени</a></li>
-      <li><a href="#community">Настани</a></li>
-      <li><a href="#contact">Контакт</a></li>
-    </ul>
-    <a class="btn sm" href="https://www.instagram.com/gymbrosfitness.mk/" target="_blank" rel="noopener">Instagram</a>
-  </div>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
 
-<header class="hero">
+<header class="nav" id="nav">
   <div class="wrap">
-    <div class="eyebrow">Personal Trainings · Gym · Fitness</div>
-    <h1>More than<br>a <em>gym.</em></h1>
-    <p>Модерен фитнес во центарот на Крива Паланка. Тренирај со нас, трансформирај го телото и биди најдобрата верзија од себе.</p>
-    <div class="ctas">
-      <a class="btn" href="#pricing">Види цени</a>
-      <a class="btn ghost" href="#contact">Работно време</a>
-    </div>
-    <div class="stats">
-      <div><b>1.2K+</b><small>следачи на Instagram</small></div>
-      <div><b>13h</b><small>отворено секој работен ден</small></div>
-      <div><b>6</b><small>дена во неделата</small></div>
-    </div>
+    <a href="#top" class="brand" aria-label="Gym Bro's Fitness, почетна">Gym Bro's <span>Fitness</span></a>
+    <nav aria-label="Главна навигација">
+      <ul>
+        <li><a href="#uslugi">Услуги</a></li>
+        <li><a href="#teretana">Теретана</a></li>
+        <li><a href="#ceni">Цени</a></li>
+        <li><a href="#nastani">Настани</a></li>
+        <li><a href="#kontakt">Контакт</a></li>
+      </ul>
+    </nav>
+    <a class="btn sm" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Зачлени се</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Отвори мени" aria-expanded="false" aria-controls="drawer"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
+<div class="drawer" id="drawer">
+  <a href="#uslugi">Услуги</a>
+  <a href="#teretana">Теретана</a>
+  <a href="#ceni">Цени</a>
+  <a href="#nastani">Настани</a>
+  <a href="#kontakt">Контакт</a>
+</div>
 
-<section id="services">
+<main id="top">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg"><img src="images/bench-press.jpg" alt="" fetchpriority="high"></div>
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Што нудиме</div>
-      <h2>Transform your body</h2>
+    <div class="status" id="status" aria-live="polite"><i></i><span>Пон–Пет 09–22 · Саб 09–21</span></div>
+    <h1 id="hero-title">More than<br>a <em>gym.</em></h1>
+    <p class="lead">Теретана и персонални тренинзи во центарот на Крива Паланка. Опрема за вистински тренинг, тренери кои те знаат по име и заедница која те турка напред.</p>
+    <div class="ctas">
+      <a class="btn" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Започни денес <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#ceni">Види ги цените</a>
     </div>
-    <div class="grid four">
-      <div class="card"><div class="num">01</div><h3>Персонални тренинзи</h3><p>Индивидуален пристап, план прилагоден на твоите цели и тренер до тебе на секој тренинг.</p></div>
-      <div class="card"><div class="num">02</div><h3>Gym</h3><p>Модерна сала со слободни тегови, шипки и справи за сила и маса.</p></div>
-      <div class="card"><div class="num">03</div><h3>Fitness</h3><p>Тренинзи за кондиција, енергија и подобра форма — за мажи и жени.</p></div>
-      <div class="card"><div class="num">04</div><h3>Исхрана & цели</h3><p>Совети за оброци, здравје и поставување реални цели — затоа што резултатите не се само во салата.</p></div>
+    <div class="facts">
+      <div><b>1.000 ден.</b><small>месечно, со 3‑месечна</small></div>
+      <div><b>6 дена</b><small>во неделата отворено</small></div>
+      <div><b>1.2K+</b><small>заедница на Instagram</small></div>
     </div>
   </div>
 </section>
 
-<section id="gallery" style="padding-top:0">
+<div class="strip" aria-hidden="true"><div>
+  <span>Personal trainings</span><span>Gym</span><span>Fitness</span><span>You vs. You</span><span>Крива Паланка</span>
+  <span>Personal trainings</span><span>Gym</span><span>Fitness</span><span>You vs. You</span><span>Крива Паланка</span>
+</div></div>
+
+<section id="uslugi">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Нашата сала</div>
-      <h2>It's not a place, it's a feeling</h2>
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Што нудиме</div>
+        <h2>Сè што ти треба<br>за резултати</h2>
+      </div>
+      <p class="lead">Без разлика дали сега почнуваш или се подготвуваш за натпревар, имаме план за тебе.</p>
     </div>
-    <div class="gallery">
-      <figure class="big"><img src="images/community-group.jpg" alt="Членовите на Gym Bros Fitness заедно во салата" loading="lazy"><figcaption>Gym Bros заедницата</figcaption></figure>
-      <figure><img src="images/gym-equipment.jpg" alt="Справи за тренинг во салата" loading="lazy"><figcaption>Модерна опрема</figcaption></figure>
-      <figure><img src="images/wrist-wraps.jpg" alt="Подготовка за тренинг со бандажи за зглоб" loading="lazy"><figcaption>Подготовка</figcaption></figure>
-      <figure class="wide"><img src="images/gym-floor-dj.jpg" alt="Главниот простор на салата со неонски знак и зелен ѕид" loading="lazy"><figcaption>Главната сала</figcaption></figure>
-      <figure class="wide"><img src="images/bench-press.jpg" alt="Тренинг на бенч прес" loading="lazy"><figcaption>Зона за слободни тегови</figcaption></figure>
-      <figure class="wide"><img src="images/merch-shirts.jpg" alt="Gym Bro's Fitness маици" loading="lazy"><figcaption>Gym Bro's маици</figcaption></figure>
+    <div class="services">
+      <article class="svc reveal"><div class="ico"><svg><use href="#i-user"/></svg></div><h3>Персонални тренинзи</h3><p>Тренер до тебе на секој тренинг и план прилагоден на твоите цели.</p></article>
+      <article class="svc reveal"><div class="ico"><svg><use href="#i-dumbbell"/></svg></div><h3>Теретана</h3><p>Слободни тегови, шипки и справи за сила, маса и техника.</p></article>
+      <article class="svc reveal"><div class="ico"><svg><use href="#i-bolt"/></svg></div><h3>Фитнес</h3><p>Тренинзи за кондиција, енергија и подобра форма, за мажи и жени.</p></article>
+      <article class="svc reveal"><div class="ico"><svg><use href="#i-leaf"/></svg></div><h3>Исхрана и цели</h3><p>Совети за оброци и реални цели, бидејќи резултатите не се само во салата.</p></article>
     </div>
   </div>
 </section>
 
-<section id="pricing" class="pricing">
+<section id="teretana" style="padding-top:0">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Членарини</div>
-      <h2>Инвестирај во себе</h2>
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Нашата сала</div>
+        <h2>Не е место,<br>тоа е чувство</h2>
+      </div>
+      <p class="lead">Погледни внатре пред да дојдеш. Вака изгледа секој ден кај нас.</p>
     </div>
-    <div class="grid">
-      <div class="price">
-        <div class="tag">Месечна</div>
+    <div class="gallery reveal">
+      <figure class="g1"><img src="images/community-group.jpg" alt="Членовите на Gym Bro's Fitness заедно во салата" loading="lazy" width="1600" height="1067"><figcaption>Gym Bros заедницата</figcaption></figure>
+      <figure class="g2"><img src="images/gym-equipment.jpg" alt="Справи за тренинг во салата" loading="lazy" width="1228" height="818"><figcaption>Модерна опрема</figcaption></figure>
+      <figure class="g3"><img src="images/gym-floor-dj.jpg" alt="Главниот простор на салата со неонски знак и зелен ѕид" loading="lazy" width="1228" height="818"><figcaption>Главната сала</figcaption></figure>
+      <figure class="g4"><img src="images/bench-press.jpg" alt="Тренинг на бенч прес" loading="lazy" width="1021" height="816"><figcaption>Слободни тегови</figcaption></figure>
+      <figure class="g5"><img src="images/wrist-wraps.jpg" alt="Подготовка за тренинг со бандажи за зглоб" loading="lazy" width="1021" height="816"><figcaption>Подготовка</figcaption></figure>
+      <figure class="g6"><img src="images/merch-shirts.jpg" alt="Gym Bro's Fitness маици" loading="lazy" width="1021" height="816"><figcaption>Gym Bro's маици</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ceni" class="pricing">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Членарини</div>
+        <h2>Инвестирај во себе</h2>
+      </div>
+      <p class="lead">Едноставни цени, без скриени трошоци. Со 3‑месечна членарина заштедуваш до 900 ден.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
         <h3>1 месец</h3>
-        <div class="row"><span>Мажи</span><b>1.500 ден.</b></div>
-        <div class="row"><span>Жени</span><b>1.300 ден.</b></div>
+        <p class="sub">Флексибилно, плаќаш месец по месец.</p>
+        <div class="tiers">
+          <div class="tier"><span class="who">Мажи</span><span class="amt">1.500<small>ден.</small></span></div>
+          <div class="tier"><span class="who">Жени</span><span class="amt">1.300<small>ден.</small></span></div>
+        </div>
+        <a class="btn ghost block" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Избери месечна</a>
       </div>
-      <div class="price hot">
-        <div class="tag">Најдобра вредност</div>
+      <div class="plan hot reveal">
+        <span class="badge">Најдобра вредност</span>
         <h3>3 месеци</h3>
-        <div class="row"><span>Мажи</span><span><s>4.500</s><b>3.600 ден.</b></span></div>
-        <div class="row"><span>Жени</span><span><s>3.900</s><b>3.000 ден.</b></span></div>
+        <p class="sub">Доволно време за видливи резултати.</p>
+        <div class="tiers">
+          <div class="tier"><span class="who">Мажи<span class="per">1.200 ден. месечно<span class="save">−900</span></span></span><span class="amt"><s>4.500 ден.</s>3.600<small>ден.</small></span></div>
+          <div class="tier"><span class="who">Жени<span class="per">1.000 ден. месечно<span class="save">−900</span></span></span><span class="amt"><s>3.900 ден.</s>3.000<small>ден.</small></span></div>
+        </div>
+        <a class="btn block" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Избери 3 месеци <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <p class="note">Цените се според последните објави на Instagram. За актуелни акции и понуди, следете нè или пратете порака.</p>
+    <div class="pricing-foot">
+      <span><svg><use href="#i-check"/></svg>Посебна цена за жени</span>
+      <span><svg><use href="#i-check"/></svg>Персонални тренинзи на договор</span>
+      <span><svg><use href="#i-check"/></svg>За акции, пиши ни на Instagram</span>
+    </div>
   </div>
 </section>
 
-<section id="community">
-  <div class="wrap event">
-    <div class="event-art">
-      <img src="images/competition-winners.jpg" alt="Победниците на натпреварот со медали и дипломи во Gym Bros Fitness" loading="lazy">
-      <div class="event-photos">
-        <img src="images/competition-trophy.jpg" alt="Пехар и натпреварувачи за време на натпреварот" loading="lazy">
-        <img src="images/team-medals.jpg" alt="Натпреварувачи со медали од турнирот во 2025" loading="lazy">
+<section id="pocni">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Прв пат?</div>
+        <h2>Почни во 3 чекори</h2>
       </div>
     </div>
-    <div>
-      <div class="eyebrow">Заедница</div>
-      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:8px">Натпреварот '26</h2>
-      <p style="color:var(--muted);margin-top:14px">Ден исполнет со спорт, енергија и адреналин. Натпреварувачите покажаа сила, дисциплина и вистински спортски дух.</p>
-      <ul>
-        <li>Одлична атмосфера со DJ</li>
-        <li>Професионален фотограф</li>
-        <li>Медали и награди за најдобрите</li>
+    <div class="steps">
+      <div class="step reveal"><h3>Пиши ни</h3><p>Прати порака на Instagram и кажи ни што сакаш да постигнеш.</p></div>
+      <div class="step reveal"><h3>Дојди во салата</h3><p>Ќе те запознаеме со салата и ќе ти помогнеме да го избереш вистинскиот пакет.</p></div>
+      <div class="step reveal"><h3>Тренирај</h3><p>Сам или со персонален тренер. Ти го даваш трудот, ние сме тука за сè друго.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nastani" style="padding-top:0">
+  <div class="wrap community">
+    <div class="stack reveal">
+      <img class="main" src="images/competition-winners.jpg" alt="Победниците на натпреварот со медали и дипломи во Gym Bro's Fitness" loading="lazy" width="1228" height="818">
+      <img src="images/competition-trophy.jpg" alt="Пехар и натпреварувачи за време на натпреварот" loading="lazy" width="1228" height="818">
+      <img src="images/team-medals.jpg" alt="Натпреварувачи со медали и дипломи" loading="lazy" width="1021" height="816">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Настани</div>
+      <h2 style="margin-top:12px">Gym Bros<br>натпревар</h2>
+      <p class="lead" style="margin-top:var(--s2)">Ден исполнет со спорт, енергија и адреналин. Натпреварувачите покажаа сила, дисциплина и вистински спортски дух, и веќе се спремаме за следниот.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>Одлична атмосфера со DJ</li>
+        <li><svg><use href="#i-check"/></svg>Професионален фотограф</li>
+        <li><svg><use href="#i-check"/></svg>Медали и награди за најдобрите</li>
       </ul>
+      <a class="btn ghost" href="https://www.instagram.com/gymbrosfitness.mk/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Следи за следниот настан</a>
+      <p class="thanks">Ви благодариме на спонзорите</p>
       <div class="sponsors">
         <span>@okrivapalanka</span><span>@newlevelshop24</span><span>@zlatendab</span><span>@prilepskagazoza</span><span>@nocco.macedonia</span>
       </div>
@@ -238,46 +439,122 @@
   </div>
 </section>
 
-<div class="quote">
-  <div class="wrap">
+<section class="manifesto">
+  <div class="wrap reveal">
     <h2>You vs. You.</h2>
-    <p>Не се натпреваруваш со другите. Се натпреваруваш со себе — да бидеш подобар од вчера.</p>
+    <p>Не се натпреваруваш со другите. Се натпреваруваш со себе, за да бидеш подобар од вчера.</p>
+    <a class="btn" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Започни денес <svg><use href="#i-arrow"/></svg></a>
   </div>
-</div>
+</section>
 
-<section id="contact">
+<section id="prasanja">
   <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Дојди на тренинг</div>
-      <h2>Те очекуваме</h2>
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Прашања</div>
+        <h2>Често прашуваат</h2>
+      </div>
     </div>
-    <div class="contact">
-      <div class="card">
-        <h3>Работно време</h3>
-        <div class="hours"><span>Пон – Пет</span><b>09:00 – 22:00</b></div>
-        <div class="hours"><span>Сабота</span><b>09:00 – 21:00</b></div>
-        <div class="hours"><span>Недела</span><b>Затворено</b></div>
+    <div class="faq reveal">
+      <details><summary>Дали ми треба искуство за да почнам?</summary><p>Не. Кај нас тренираат и почетници и натпреварувачи. Ако сега почнуваш, персоналните тренинзи се најбрзиот начин да научиш правилна техника.</p></details>
+      <details><summary>Дали салата е и за жени?</summary><p>Секако. Имаме посебна, пониска цена за жени и тренинзи за кондиција и форма, не само за маса и сила.</p></details>
+      <details><summary>Колку чинат персоналните тренинзи?</summary><p>Цената зависи од бројот на тренинзи и твоите цели. Пиши ни на Instagram и ќе ти пратиме понуда.</p></details>
+      <details><summary>Што да понесам на првиот тренинг?</summary><p>Спортска облека, чисти патики, пешкир и шише вода. Остатокот го имаме ние.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Дојди на тренинг</div>
+        <h2>Те очекуваме</h2>
       </div>
-      <div class="card">
-        <h3>Локација</h3>
-        <p style="color:var(--muted);margin-bottom:16px">Јоаким Осоговски 85<br>1330 Крива Паланка</p>
-        <a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Joakim+Osogovski+85+Kriva+Palanka+1330" target="_blank" rel="noopener">Отвори во Maps</a>
+    </div>
+    <div class="visit">
+      <div class="card reveal">
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Joakim+Osogovski+85+Kriva+Palanka+1330" target="_blank" rel="noopener" aria-label="Отвори ја локацијата во Google Maps">
+          <img src="images/gym-floor-dj.jpg" alt="" loading="lazy">
+          <span class="pin"><span><svg style="width:34px;height:34px;color:var(--red-hi);margin:0 auto 8px;display:block"><use href="#i-pin"/></svg><b>Јоаким Осоговски 85</b><span>1330 Крива Паланка</span></span></span>
+        </a>
+        <a class="btn ghost block" href="https://www.google.com/maps/dir/?api=1&amp;destination=Joakim+Osogovski+85+Kriva+Palanka+1330" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Насоки до салата</a>
       </div>
-      <div class="card">
-        <h3>Пиши ни</h3>
-        <p style="color:var(--muted);margin-bottom:16px">За членарини, персонални тренинзи и понуди.</p>
-        <a class="btn sm" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener">Порака на Instagram</a>
+      <div class="side">
+        <div class="card reveal">
+          <h3>Работно време</h3>
+          <ul class="hours" id="hours">
+            <li data-days="1,2,3,4,5"><span>Понеделник – Петок</span><b>09:00 – 22:00</b></li>
+            <li data-days="6"><span>Сабота</span><b>09:00 – 21:00</b></li>
+            <li data-days="0"><span>Недела</span><b>Затворено</b></li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Пиши ни</h3>
+          <p>За членарини, персонални тренинзи и понуди. Најбрзо одговараме на Instagram.</p>
+          <a class="btn block" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Порака на Instagram</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
-    <span>© 2026 Gym Bro's Fitness</span>
-    <span>Your fitness, your results.</span>
+    <span class="brand" style="font-size:1.1rem">Gym Bro's <span>Fitness</span></span>
+    <span>© <span id="yr">2026</span> Gym Bro's Fitness · Крива Паланка</span>
+    <a href="https://www.instagram.com/gymbrosfitness.mk/" target="_blank" rel="noopener">@gymbrosfitness.mk</a>
   </div>
 </footer>
 
+<div class="actionbar" id="actionbar">
+  <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Joakim+Osogovski+85+Kriva+Palanka+1330" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Насоки</a>
+  <a class="btn" href="https://ig.me/m/gymbrosfitness.mk" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Пиши ни</a>
+</div>
+
+<script>
+(function(){
+  // Hours: [open, close] in minutes, by weekday (0 = Sunday)
+  var H={0:null,1:[540,1320],2:[540,1320],3:[540,1320],4:[540,1320],5:[540,1320],6:[540,1260]};
+  function fmt(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+  function local(){ // gym time, Europe/Skopje
+    try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Skopje",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+      var o={};p.forEach(function(x){o[x.type]=x.value});
+      return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),m:(+o.hour%24)*60+(+o.minute)};
+    }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+  }
+  function nextOpen(d){for(var i=1;i<=7;i++){var k=(d+i)%7;if(H[k])return {k:k,i:i}}}
+  var names=["недела","понеделник","вторник","среда","четврток","петок","сабота"];
+  function update(){
+    var t=local(),h=H[t.d],el=document.getElementById("status"),txt=el.querySelector("span");
+    if(h&&t.m>=h[0]&&t.m<h[1]){el.className="status open";txt.textContent="Отворено сега · до "+fmt(h[1])}
+    else if(h&&t.m<h[0]){el.className="status closed";txt.textContent="Затворено · отвораме денес во "+fmt(h[0])}
+    else{var n=nextOpen(t.d);el.className="status closed";txt.textContent="Затворено · отвораме "+(n.i===1?"утре":"во "+names[n.k])+" во "+fmt(H[n.k][0])}
+    document.querySelectorAll("#hours li").forEach(function(li){li.classList.toggle("today",li.dataset.days.split(",").indexOf(String(t.d))>-1)});
+  }
+  update();setInterval(update,60000);
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  // Nav background + mobile action bar
+  var nav=document.getElementById("nav"),bar=document.getElementById("actionbar");
+  function onScroll(){var y=window.scrollY;nav.classList.toggle("scrolled",y>40);bar.classList.toggle("show",y>window.innerHeight*.6)}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  // Mobile menu
+  var btn=document.getElementById("menuBtn"),drawer=document.getElementById("drawer");
+  function setMenu(open){drawer.classList.toggle("open",open);nav.classList.toggle("menu-open",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Затвори мени":"Отвори мени")}
+  btn.addEventListener("click",function(){setMenu(!drawer.classList.contains("open"))});
+  drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+
+  // Reveal on scroll
+  var els=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add("in")})}
+})();
+</script>
 </body>
 </html>
